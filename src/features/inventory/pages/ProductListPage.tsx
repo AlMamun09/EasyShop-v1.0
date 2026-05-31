@@ -7,6 +7,7 @@ import { SearchBar } from '@/shared/components/ui/SearchBar'
 import { useProducts } from '../hooks/useProducts'
 import { Plus, Package, Pencil, Trash2 } from 'lucide-react'
 import { AddProductModal } from '../components/AddProductModal'
+import { CategoryManager } from '../components/CategoryManager'
 
 export function ProductListPage() {
   const { t } = useTranslation()
@@ -120,6 +121,11 @@ export function ProductListPage() {
         onClose={() => setShowAddModal(false)}
         onSuccess={reload}
       />
+
+      {/* Categories Section */}
+      <div className="mt-8">
+        <CategoryManager />
+      </div>
     </div>
   )
 }
