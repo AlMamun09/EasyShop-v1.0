@@ -43,6 +43,18 @@
     "confirm": "Confirm",
     "back": "Back",
     "next": "Next",
-    "done": "Done"
+    "done": "Done",
+    "addProduct": "Add Product",
+    "products": "products",
+    "searchProducts": "Search products..."
+  },
+  "inventory": {
+    "stock": "Stock",
+    "price": "Price",
+    "lowStock": "Low Stock",
+    "noProducts": "No products yet",
+    "addFirstProduct": "Add your first product to start selling",
+    "categories": "Categories",
+    "noCategories": "No categories yet"
   }
 }

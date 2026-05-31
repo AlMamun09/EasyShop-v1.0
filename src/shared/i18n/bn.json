@@ -43,6 +43,18 @@
     "confirm": "নিশ্চিত",
     "back": "পিছনে",
     "next": "পরবর্তী",
-    "done": "সম্পন্ন"
+    "done": "সম্পন্ন",
+    "addProduct": "পণ্য যোগ করুন",
+    "products": "পণ্য",
+    "searchProducts": "পণ্য অনুসন্ধান করুন..."
+  },
+  "inventory": {
+    "stock": "স্টক",
+    "price": "দাম",
+    "lowStock": "স্বল্প মজুদ",
+    "noProducts": "এখনো কোনো পণ্য নেই",
+    "addFirstProduct": "বিক্রয় শুরু করতে আপনার প্রথম পণ্য যোগ করুন",
+    "categories": "বিভাগ",
+    "noCategories": "এখনো কোনো বিভাগ নেই"
   }
 }
