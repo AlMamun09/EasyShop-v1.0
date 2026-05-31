@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card } from '@/shared/components/ui/Card'
 import { Button } from '@/shared/components/ui/Button'
@@ -5,10 +6,12 @@ import { Badge } from '@/shared/components/ui/Badge'
 import { SearchBar } from '@/shared/components/ui/SearchBar'
 import { useProducts } from '../hooks/useProducts'
 import { Plus, Package, Pencil, Trash2 } from 'lucide-react'
+import { AddProductModal } from '../components/AddProductModal'
 
 export function ProductListPage() {
   const { t } = useTranslation()
-  const { products, loading, searchQuery, setSearchQuery } = useProducts()
+  const { products, loading, searchQuery, setSearchQuery, reload } = useProducts()
+  const [showAddModal, setShowAddModal] = useState(false)
 
   return (
     <div className="space-y-6">
@@ -21,7 +24,7 @@ export function ProductListPage() {
             {products.length} products
           </p>
         </div>
-        <Button variant="primary" size="lg">
+        <Button variant="primary" size="lg" onClick={() => setShowAddModal(true)}>
           <Plus size={20} />
           Add Product
         </Button>
@@ -53,7 +56,7 @@ export function ProductListPage() {
             <p className="mt-1 text-sm text-neutral-500">
               Add your first product to start selling
             </p>
-            <Button variant="primary" className="mt-6">
+            <Button variant="primary" className="mt-6" onClick={() => setShowAddModal(true)}>
               <Plus size={18} />
               Add Product
             </Button>
@@ -112,6 +115,11 @@ export function ProductListPage() {
           ))}
         </div>
       )}
+      <AddProductModal
+        open={showAddModal}
+        onClose={() => setShowAddModal(false)}
+        onSuccess={reload}
+      />
     </div>
   )
 }
