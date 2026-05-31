@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "EasyShop"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "sales": "Sales",
+    "inventory": "Inventory",
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "accounting": "Accounting",
+    "employees": "Employees",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "todaysSales": "Today's Sales",
+    "totalDue": "Total Due",
+    "lowStock": "Low Stock",
+    "newSale": "New Sale",
+    "addStock": "Add Stock",
+    "collectPayment": "Collect Payment",
+    "noData": "No data yet. Start by adding your first product!"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "appLock": "App Lock",
+    "appLockDescription": "Secure the app with a PIN code"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done"
+  }
+}

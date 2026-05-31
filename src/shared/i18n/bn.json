@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "ইজিশপ"
+  },
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "sales": "বিক্রয়",
+    "inventory": "মজুদ",
+    "customers": "গ্রাহক",
+    "suppliers": "সরবরাহকারী",
+    "accounting": "হিসাব",
+    "employees": "কর্মচারী",
+    "reports": "রিপোর্ট",
+    "settings": "সেটিংস"
+  },
+  "dashboard": {
+    "title": "ড্যাশবোর্ড",
+    "todaysSales": "আজকের বিক্রয়",
+    "totalDue": "মোট বাকি",
+    "lowStock": "স্বল্প মজুদ",
+    "newSale": "নতুন বিক্রয়",
+    "addStock": "মজুদ যোগ",
+    "collectPayment": "পেমেন্ট সংগ্রহ",
+    "noData": "কোনো তথ্য নেই। আপনার প্রথম পণ্য যোগ করে শুরু করুন!"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "light": "হালকা",
+    "dark": "গাঢ়",
+    "system": "সিস্টেম",
+    "appLock": "অ্যাপ লক",
+    "appLockDescription": "পিন কোড দিয়ে অ্যাপ সুরক্ষিত করুন"
+  },
+  "common": {
+    "save": "সংরক্ষণ",
+    "cancel": "বাতিল",
+    "delete": "মুছুন",
+    "edit": "সম্পাদনা",
+    "search": "অনুসন্ধান",
+    "loading": "লোড হচ্ছে...",
+    "confirm": "নিশ্চিত",
+    "back": "পিছনে",
+    "next": "পরবর্তী",
+    "done": "সম্পন্ন"
+  }
+}
