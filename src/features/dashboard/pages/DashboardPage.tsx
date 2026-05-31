@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card } from '@/shared/components/ui/Card'
 import { Button } from '@/shared/components/ui/Button'
@@ -6,6 +7,7 @@ import {
   ShoppingCart, Package, DollarSign, AlertTriangle,
   TrendingUp, Cloud, Clock, Plus, ArrowRight, Users,
 } from 'lucide-react'
+import { productRepository } from '@/data/repositories/productRepository'
 
 function formatBangladeshiDate(): string {
   const now = new Date()
@@ -20,6 +22,14 @@ export function DashboardPage() {
   const dateString = isBn
     ? formatBangladeshiDate()
     : new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+
+  const [lowStockCount, setLowStockCount] = useState(0)
+  const [productCount, setProductCount] = useState(0)
+
+  useEffect(() => {
+    productRepository.getLowStock(1).then((items) => setLowStockCount(items.length))
+    productRepository.getAll(1).then((items) => setProductCount(items.length))
+  }, [])
 
   const kpiCards = [
     {
@@ -44,21 +54,25 @@ export function DashboardPage() {
     },
     {
       label: t('dashboard.lowStock'),
-      value: '০',
+      value: lowStockCount.toString(),
       icon: AlertTriangle,
       bg: 'bg-rose-50 dark:bg-rose-950/40',
       iconBg: 'bg-rose-100 dark:bg-rose-900/50',
       iconColor: 'text-rose-600 dark:text-rose-400',
-      badge: { label: 'কোনো সতর্কতা নেই', variant: 'success' as const },
+      badge: lowStockCount === 0
+        ? { label: 'কোনো সতর্কতা নেই', variant: 'success' as const }
+        : { label: `${lowStockCount}টি পণ্য`, variant: 'danger' as const },
     },
     {
       label: 'মোট পণ্য',
-      value: '০',
+      value: productCount.toString(),
       icon: Package,
       bg: 'bg-sky-50 dark:bg-sky-950/40',
       iconBg: 'bg-sky-100 dark:bg-sky-900/50',
       iconColor: 'text-sky-600 dark:text-sky-400',
-      badge: { label: 'প্রথম পণ্য যোগ করুন', variant: 'info' as const },
+      badge: productCount === 0
+        ? { label: 'প্রথম পণ্য যোগ করুন', variant: 'info' as const }
+        : { label: `মোট ${productCount}টি`, variant: 'success' as const },
     },
   ]
 
