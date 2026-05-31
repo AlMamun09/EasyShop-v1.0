@@ -173,6 +173,7 @@ export interface StockAdjustment {
   product_id: number
   qty_change: number
   reason: string
+  note?: string
   employee_id?: number
   date: string
   created_at: string

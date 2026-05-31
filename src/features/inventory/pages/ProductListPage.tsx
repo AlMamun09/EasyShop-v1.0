@@ -7,12 +7,15 @@ import { SearchBar } from '@/shared/components/ui/SearchBar'
 import { useProducts } from '../hooks/useProducts'
 import { Plus, Package, Pencil, Trash2 } from 'lucide-react'
 import { AddProductModal } from '../components/AddProductModal'
+import { StockAdjustmentModal } from '../components/StockAdjustmentModal'
 import { CategoryManager } from '../components/CategoryManager'
+import type { Product } from '@/domain/types'
 
 export function ProductListPage() {
   const { t } = useTranslation()
   const { products, loading, searchQuery, setSearchQuery, reload } = useProducts()
   const [showAddModal, setShowAddModal] = useState(false)
+  const [adjustingProduct, setAdjustingProduct] = useState<Product | null>(null)
 
   return (
     <div className="space-y-6">
@@ -90,7 +93,7 @@ export function ProductListPage() {
                 <p className="mt-1 text-xs text-neutral-400">SKU: {product.sku}</p>
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-neutral-100 pt-3 dark:border-neutral-800">
-                <div>
+                <div onClick={() => setAdjustingProduct(product)} className="cursor-pointer">
                   <p className="text-sm text-neutral-500">Stock</p>
                   <p className={`text-lg font-bold ${
                     product.stock_qty <= product.low_stock_threshold
@@ -126,6 +129,15 @@ export function ProductListPage() {
       <div className="mt-8">
         <CategoryManager />
       </div>
+
+      {adjustingProduct && (
+        <StockAdjustmentModal
+          open={!!adjustingProduct}
+          onClose={() => setAdjustingProduct(null)}
+          product={adjustingProduct}
+          onSuccess={reload}
+        />
+      )}
     </div>
   )
 }
