@@ -13,7 +13,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   }
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-neutral-200 bg-white px-4 dark:border-neutral-800 dark:bg-neutral-950">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-neutral-200 bg-white px-4 dark:border-neutral-800 dark:bg-neutral-950">
       <button
         onClick={onMenuClick}
         className="rounded-lg p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 md:hidden cursor-pointer"

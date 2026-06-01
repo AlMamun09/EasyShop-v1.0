@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '@/shared/components/ui/Modal'
 import { Input } from '@/shared/components/ui/Input'
-import { Select } from '@/shared/components/ui/Select'
+import { Dropdown } from '@/shared/components/ui/Dropdown'
 import { Button } from '@/shared/components/ui/Button'
 import { useToastStore } from '@/shared/components/ui/Toast'
 import { productRepository } from '@/data/repositories/productRepository'
@@ -17,26 +17,33 @@ interface StockAdjustmentModalProps {
 }
 
 const reasons = [
-  { value: 'opening_stock', label: 'Opening Stock' },
-  { value: 'purchase', label: 'Purchase Received' },
-  { value: 'damage', label: 'Damaged / Expired' },
-  { value: 'loss', label: 'Lost / Missing' },
-  { value: 'return', label: 'Customer Return' },
-  { value: 'correction', label: 'Count Correction' },
+  { value: 'opening_stock', label: 'Opening Stock', subtitle: 'Initial stock entry' },
+  { value: 'purchase', label: 'Purchase Received', subtitle: 'New stock from supplier' },
+  { value: 'damage', label: 'Damaged / Expired', subtitle: 'Removing damaged items' },
+  { value: 'loss', label: 'Lost / Missing', subtitle: 'Stock discrepancy found' },
+  { value: 'return', label: 'Customer Return', subtitle: 'Items returned by customer' },
+  { value: 'correction', label: 'Count Correction', subtitle: 'Manual stock adjustment' },
 ]
 
 export function StockAdjustmentModal({ open, onClose, product, onSuccess }: StockAdjustmentModalProps) {
   const { t } = useTranslation()
   const toast = useToastStore((s) => s.show)
-  const [qtyChange, setQtyChange] = useState(0)
+  const [newStock, setNewStock] = useState<number | ''>('')
   const [reason, setReason] = useState('correction')
   const [note, setNote] = useState('')
   const [saving, setSaving] = useState(false)
 
+  const currentStock = product.stock_qty
+  const qtyChange = newStock === '' ? 0 : newStock - currentStock
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (newStock === '') {
+      toast('warning', 'Please enter the new stock count')
+      return
+    }
     if (qtyChange === 0) {
-      toast('warning', 'Quantity change must not be zero')
+      toast('warning', 'New stock is the same as current — no change needed')
       return
     }
     setSaving(true)
@@ -50,7 +57,7 @@ export function StockAdjustmentModal({ open, onClose, product, onSuccess }: Stoc
         date: new Date().toISOString().split('T')[0],
         created_at: new Date().toISOString(),
       })
-      toast('success', `Stock adjusted by ${qtyChange > 0 ? '+' : ''}${qtyChange}`)
+      toast('success', `Stock updated from ${currentStock} to ${newStock} (${qtyChange > 0 ? '+' : ''}${qtyChange})`)
       onSuccess()
       onClose()
     } catch {
@@ -65,22 +72,29 @@ export function StockAdjustmentModal({ open, onClose, product, onSuccess }: Stoc
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/50">
           <p className="text-sm text-neutral-500">Current Stock</p>
-          <p className="text-2xl font-bold">{product.stock_qty}</p>
+          <p className="text-2xl font-bold">{currentStock}</p>
         </div>
 
         <Input
-          label="Quantity Change"
+          label="New Stock Count"
           type="number"
-          value={qtyChange}
-          onChange={(e) => setQtyChange(Number(e.target.value))}
-          placeholder="Positive to add, negative to remove"
+          min="0"
+          value={newStock}
+          onChange={(e) => setNewStock(e.target.value === '' ? '' : Number(e.target.value))}
+          placeholder="Enter the new quantity"
           required
         />
 
-        <Select
+        {newStock !== '' && qtyChange !== 0 && (
+          <p className={`text-xs font-medium ${qtyChange > 0 ? 'text-green-600' : 'text-red-600'}`}>
+            Will {qtyChange > 0 ? 'add' : 'remove'} {Math.abs(qtyChange)} unit{Math.abs(qtyChange) !== 1 ? 's' : ''}
+          </p>
+        )}
+
+        <Dropdown
           label="Reason"
           value={reason}
-          onChange={(e) => setReason(e.target.value)}
+          onChange={setReason}
           options={reasons}
         />
 

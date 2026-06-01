@@ -37,7 +37,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         className={`
           fixed left-0 top-0 z-40 h-full w-64 border-r border-neutral-200 bg-white
           transition-transform duration-200 dark:border-neutral-800 dark:bg-neutral-950
-          md:translate-x-0 md:static md:z-auto
+          md:translate-x-0
           ${open ? 'translate-x-0' : '-translate-x-full'}
         `}
       >

@@ -25,6 +25,8 @@ export interface Product {
   stock_qty: number
   low_stock_threshold: number
   expiry_date?: string
+  image_data?: string
+  tags?: string
   store_id: number
   created_at: string
   updated_at: string

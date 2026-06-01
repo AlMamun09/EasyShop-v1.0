@@ -8,6 +8,7 @@ import {
   TrendingUp, Cloud, Clock, Plus, ArrowRight, Users,
 } from 'lucide-react'
 import { productRepository } from '@/data/repositories/productRepository'
+import type { Product } from '@/domain/types'
 
 function formatBangladeshiDate(): string {
   const now = new Date()
@@ -25,9 +26,13 @@ export function DashboardPage() {
 
   const [lowStockCount, setLowStockCount] = useState(0)
   const [productCount, setProductCount] = useState(0)
+  const [lowStockProducts, setLowStockProducts] = useState<Product[]>([])
 
   useEffect(() => {
-    productRepository.getLowStock(1).then((items) => setLowStockCount(items.length))
+    productRepository.getLowStock(1).then((items) => {
+      setLowStockCount(items.length)
+      setLowStockProducts(items)
+    })
     productRepository.getAll(1).then((items) => setProductCount(items.length))
   }, [])
 
@@ -134,6 +139,37 @@ export function DashboardPage() {
           )
         })}
       </div>
+
+      {/* Low Stock Products List */}
+      {lowStockProducts.length > 0 && (
+        <Card padding="lg">
+          <div className="flex items-center gap-2 mb-3">
+            <div className="rounded-lg bg-rose-100 p-2 dark:bg-rose-900/30">
+              <AlertTriangle className="size-5 text-rose-600 dark:text-rose-400" />
+            </div>
+            <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+              Low Stock Products
+            </h2>
+            <span className="ml-auto rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-900/30 dark:text-rose-400">
+              {lowStockProducts.length} product{lowStockProducts.length !== 1 ? 's' : ''}
+            </span>
+          </div>
+          <div className="space-y-1.5">
+            {lowStockProducts.map((p) => (
+              <div key={p.id} className="flex items-center justify-between rounded-lg bg-neutral-50 px-3 py-2 dark:bg-neutral-800/50">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">{p.name_en}</p>
+                  <p className="text-xs text-neutral-500">{p.sku}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm font-bold text-rose-600">{p.stock_qty}</p>
+                  <p className="text-[10px] text-neutral-400">threshold: {p.low_stock_threshold}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {/* Quick Actions + Backup Status */}
       <div className="grid gap-4 lg:grid-cols-3">
